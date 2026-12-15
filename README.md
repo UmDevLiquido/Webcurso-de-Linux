@@ -29,13 +29,15 @@ Acesse `http://localhost:8000/aulas/html/`.
 ### Publicação no GitHub Pages
 
 1. Abra **Settings > Pages** no repositório.
-2. Em **Build and deployment**, selecione **Deploy from a branch**.
-3. Escolha a branch e a pasta `/ (root)`.
+2. Em **Build and deployment**, selecione **GitHub Actions**.
+3. Faça push na branch `main` ou execute o workflow **Publish HTML** manualmente.
 4. Acesse:
 
 ```text
-https://SEU-USUARIO.github.io/curso-linux-gotty/aulas/html/
+https://SEU-USUARIO.github.io/curso-linux-gotty/
 ```
+
+O workflow publica somente o conteúdo de [`aulas/html`](./aulas/html). Os demais arquivos do repositório não ficam disponíveis no site do GitHub Pages.
 
 A versão HTML não precisa de servidor, banco de dados ou autenticação. O Reveal.js é carregado pelo CDN.
 
