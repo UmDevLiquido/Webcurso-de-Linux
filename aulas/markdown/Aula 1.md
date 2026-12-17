@@ -36,21 +36,13 @@ O Linux começou em 1991, quando o estudante finlandês Linus Torvalds iniciou o
 Linha do Tempo:
 
 - 1969 ── Criação do Unix
-  │
 - 1983 ── Início do projeto GNU
-  │
 - 1991 ── Linus Torvalds inicia o Linux
-  │
 - 1992 ── Linux adota a licença GPL
-  │
 - 1993 ── Surgem Debian e Slackware
-  │
 - 1994 ── Linux 1.0 é lançado
-  │
 - 2004 ── Lançamento do Ubuntu, popularizando o Linux como desktop
-  |
 - 2013 ── Primeira versão do SteamOS
-  |
 - 2022 ── Steam Deck chega ao mercado com SteamOS 3 baseado em Arch Linux, apresentando assim o Linux ao mercado de games, junto com o Proton, desenvolvido pela Valve.
 
 ---
