@@ -1,77 +1,84 @@
 # Curso de Linux
 
-Curso de Linux com slides em dois formatos:
+Curso de Linux apresentado como uma coleção de aulas em slides para navegador.
 
-- **Versão HTML:** apresentação estática com Reveal.js, disponível no navegador;
-- **Versão GoTTY:** ambiente interativo no terminal.
-
-## Versão HTML
-
-A versão pública fica em [`aulas/html`](./aulas/html):
+## Estrutura do projeto
 
 ```text
-aulas/html/
-├── index.html
-└── aula1/
-    └── index.html
+aulas/
+├── assets/
+│   ├── img/
+│   └── markdown/
+│       ├── Aula 1.md
+│       └── Aula 2.md
+└── html/
+    ├── index.html
+    ├── aula1/
+    │   └── index.html
+    └── aula2/
+        └── index.html
 ```
 
-O arquivo [`aulas/html/index.html`](./aulas/html/index.html) é o menu das aulas. A Aula 1 está em [`aulas/html/aula1/index.html`](./aulas/html/aula1/index.html).
+- [`aulas/html/index.html`](./aulas/html/index.html) é o menu das aulas.
+- [`aulas/html/aula1/index.html`](./aulas/html/aula1/index.html) apresenta a Aula 1.
+- [`aulas/html/aula2/index.html`](./aulas/html/aula2/index.html) apresenta a Aula 2.
+- [`aulas/assets/markdown`](./aulas/assets/markdown) contém o conteúdo das aulas em Markdown.
+- [`aulas/assets/img`](./aulas/assets/img) contém as imagens usadas pelos slides.
 
-Para testar localmente:
+## Tecnologias
+
+- [Reveal.js](https://revealjs.com/) para apresentação, navegação e progresso dos slides.
+- Markdown para separar o conteúdo dos HTMLs das aulas.
+- Web Audio API para efeitos sonoros sem arquivos de áudio adicionais.
+- jsDelivr para carregar o Reveal.js, os Markdown e as imagens.
+- GitHub Pages para publicar a versão HTML.
+
+## Comportamento das aulas
+
+As duas aulas incluem:
+
+- Navegação pelos controles do Reveal.js ou pelas setas do teclado.
+- Som ao clicar em botões.
+- Som ao avançar ou voltar slides pelas setas do teclado.
+- Som especial ao chegar ao último slide.
+- Botão para entrar ou sair da tela cheia.
+- Bloqueio da orientação paisagem quando suportado pelo navegador.
+
+## Arquitetura de publicação
+
+O workflow [`deploy-html.yml`](./.github/workflows/deploy-html.yml) publica somente o diretório [`aulas/html`](./aulas/html) no GitHub Pages.
+
+Os HTMLs das aulas carregam os arquivos Markdown e as imagens diretamente do repositório pelo jsDelivr:
+
+```text
+https://cdn.jsdelivr.net/gh/UmDevLiquido/Webcurso-de-Linux@main/aulas/assets/
+```
+
+Essa separação mantém o artefato do GitHub Pages pequeno: o Pages serve os HTMLs, enquanto o CDN entrega o conteúdo e os recursos estáticos.
+
+## Teste local
+
+Na raiz do projeto, execute:
 
 ```bash
 python3 -m http.server 8000
 ```
 
-Acesse `http://localhost:8000/aulas/html/`.
+Depois, acesse:
 
-### Publicação no GitHub Pages
+```text
+http://localhost:8000/aulas/html/
+```
+
+## Publicação no GitHub Pages
 
 1. Abra **Settings > Pages** no repositório.
 2. Em **Build and deployment**, selecione **GitHub Actions**.
-3. Faça push na branch `main` ou execute o workflow **Publish HTML** manualmente.
+3. Faça push na branch `main` ou execute manualmente o workflow **Publish HTML**.
 4. Acesse:
 
 ```text
-https://SEU-USUARIO.github.io/curso-linux-gotty/
+https://UmDevLiquido.github.io/Webcurso-de-Linux/
 ```
 
-O workflow publica somente o conteúdo de [`aulas/html`](./aulas/html). Os demais arquivos do repositório não ficam disponíveis no site do GitHub Pages.
-
-A versão HTML não precisa de servidor, banco de dados ou autenticação. O Reveal.js é carregado pelo CDN.
-
-## Versão GoTTY
-
-A versão interativa usa o GoTTY para apresentar os arquivos Markdown no terminal.
-
-### Requisitos
-
-- Linux
-- [`fzf`](https://github.com/junegunn/fzf)
-- O comando `slides` instalado
-- [GoTTY](https://github.com/yudai/gotty)
-- Arquivos Markdown (`.md`) do curso
-
-### Configuração
-
-Edite `/usr/local/bin/slides-shell` e defina `WORKSPACE` como o diretório onde estão os arquivos Markdown:
-
-```bash
-#!/bin/bash
-
-WORKSPACE="/caminho/para/os/markdowns"
-export WORKSPACE
-
-while true; do
-    clear
-
-    FILE=$(find "$WORKSPACE" -type f -name '*.md' | fzf)
-
-    if [ -z "$FILE" ]; then
-        break
-    fi
-
-    slides "$FILE"
-done
-```
+O workflow é acionado por pushes na branch `main` ou pela execução manual (`workflow_dispatch`). Ele usa `actions/upload-pages-artifact` para enviar `aulas/html` e `actions/deploy-pages` para publicar o artefato.

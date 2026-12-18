@@ -1,10 +1,3 @@
----
-theme: pink
-author: BakaGuri/UmDevLíquido
-date: DD/MM/YYYY
-paging: Slide %d / %d
----
-
 # Começando com o universo Linux
 
 Olá, pequeno gafanhoto. 
