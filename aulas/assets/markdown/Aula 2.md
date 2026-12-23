@@ -19,7 +19,7 @@ Então estale os dedos e vamos começar a preparar o nosso computador.
 # Computador: Clássico
 
 Se você quer trocar o seu PC para Linux permanentemente ou instalar o Linux num HD externo, usaremos esse método, que é o método clássico.
-Ele terá 6 passos, e vamos instalar uma distro muito conhecida, que é o Ubuntu. E vamos ter 8 passos para instalar.
+O método principal usa o Ubuntu, uma distro muito conhecida. Também deixamos uma sessão alternativa para quem quer instalar o Debian.
 
 > ⚠️ E pelo **AMOR DO SANTO TUX**, cuidado para não formatar o seu Windows se você precisa dele
 
@@ -114,6 +114,84 @@ Para instalar os Drivers, o Ubuntu já possui uma ferramenta para isso chamada S
 E voilà, temos o nosso Ubuntu instalado e você pode começar a explorá-lo e utilizar ele nas nossas aulas.
 E após esse método, temos um mais fácil que não precisará de um pendrive para instalar, que é o próximo
 E, caso você tenha instalado num HD secundário, para selecionar o HD é só selecionar pelo menu de boot, como foi feito no [Terceiro Passo](./#/4)
+
+---
+
+# Computador: Clássico — Alternativa: Debian com XFCE
+
+Caso você tenha um computador mais fraco ou não goste do Ubuntu, você pode também instalar o Debian com o ambiente gráfico XFCE, uma combinação mais leve que o Ubuntu mas com quase a mesma facilidade.
+Ela usa os mesmos requisitos e cuidados do método anterior: pendrive de pelo menos 8 GB, backup do Windows e atenção na hora de escolher o HD ou SSD.
+
+> ⚠️ **Não siga os passos do Ubuntu e do Debian ao mesmo tempo.** Escolha uma das duas distros e siga apenas a sessão correspondente.
+
+---
+
+## Primeiro Passo: Baixando o Debian
+
+Baixe a ISO do [Debian](https://www.debian.org/download), disponível no site oficial.
+Para quem está começando, recomendamos a versão **stable** do Debian. Se quiser uma instalação menor e tiver Internet durante a instalação, escolha a ISO **netinst**.
+
+Também será necessário o [Rufus](https://rufus.ie/pt_BR/), que já foi apresentado no método do Ubuntu.
+Se você ainda não instalou o Rufus, siga as instruções do [Primeiro Passo do Ubuntu](./#/2).
+
+---
+
+## Segundo Passo: Criando o pendrive de instalação
+
+Conecte o pendrive ao seu PC e abra o Rufus.
+Selecione o pendrive em **Device**, escolha o esquema de partição correto:
+
+- **MBR** para PCs muito antigos ou de 32 bits
+- **GPT** para PCs atuais de 64 bits
+
+Selecione a ISO do Debian e clique em **Começar**.
+Caso o Rufus pergunte se quer usar o modo ISO ou DD, escolha **DD** para criar uma imagem do Debian mais compatível.
+Confirme a formatação e aguarde até o processo terminar.
+
+---
+
+## Terceiro Passo: Iniciando o instalador do Debian
+
+Desligue o PC, ligue-o novamente e aperte a tecla de seleção de dispositivo.
+Selecione o pendrive do Debian e, no menu de boot, escolha **Graphical install** para usar o instalador com interface gráfica.
+
+Se o seu PC tiver problemas com o modo gráfico, você pode escolher **Install** para usar o instalador em modo texto.
+
+---
+
+## Quarto Passo: Instalando o Debian
+
+No instalador, escolha o idioma, o teclado e configure a rede.
+Depois, defina o nome do computador, o usuário e as senhas solicitadas.
+
+Na etapa de particionamento, selecione o HD ou SSD onde o Debian será instalado.
+**Tenha muito cuidado para não escolher o disco que contém o Windows**, caso queira manter o Windows no computador.
+
+Para uma instalação simples, use a opção **Guiado - usar o disco inteiro** e escolha o disco correto.
+Ao chegar na seleção de softwares, desmarque o **GNOME** e marque o **Xfce**.
+Mantenha selecionados os utilitários padrão e, caso o instalador mostre a opção **Debian desktop environment**, deixe-a marcada para instalar os componentes básicos do ambiente desktop.
+
+Por fim, confirme a instalação do carregador de boot **GRUB** no disco principal.
+Após a instalação terminar, retire o pendrive e reinicie o PC.
+
+---
+
+## Quinto Passo: Atualizando o Debian
+
+Após entrar no Debian, abra o terminal e execute:
+
+```bash
+sudo apt update && sudo apt upgrade
+```
+
+Caso o comando `sudo` não esteja disponível, execute `su -`, digite a senha do root e use:
+
+```bash
+apt update && apt upgrade
+```
+
+Pronto! O Debian está instalado e atualizado.
+Se o Wi-Fi, vídeo ou outro hardware não funcionar, procure o pacote de firmware correspondente ao seu equipamento antes de instalar drivers adicionais.
 
 ---
 

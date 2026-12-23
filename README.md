@@ -21,7 +21,7 @@ aulas/
 
 - [`aulas/html/index.html`](./aulas/html/index.html) é o menu das aulas.
 - [`aulas/html/aula1/index.html`](./aulas/html/aula1/index.html) apresenta a Aula 1.
-- [`aulas/html/aula2/index.html`](./aulas/html/aula2/index.html) apresenta a Aula 2.
+- [`aulas/html/aula2/index.html`](./aulas/html/aula2/index.html) apresenta a Aula 2, com instalação do Ubuntu e uma alternativa usando Debian com XFCE.
 - [`aulas/assets/markdown`](./aulas/assets/markdown) contém o conteúdo das aulas em Markdown.
 - [`aulas/assets/img`](./aulas/assets/img) contém as imagens usadas pelos slides.
 
